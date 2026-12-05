@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shiftword — the word that runs away</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>SHIFT<span>WORD</span></h1>
+    <p class="tagline">The word that runs away.</p>
+    <p id="best" class="best"></p>
+  </header>
+  <section id="shiftbar" aria-label="Where the word has shifted to"></section>
+  <section id="board" aria-label="Your guesses"></section>
+  <p id="message" role="status" aria-live="polite"></p>
+  <section id="keyboard" aria-label="On-screen keyboard"></section>
+  <div id="overlay" hidden></div>
+</main>
+<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

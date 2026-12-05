@@ -1,0 +1,147 @@
+/* Shiftword: deep slate, warm amber for the shift, green/amber/grey tiles. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #161a24;
+  color: #eef1f6;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+#app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 18px 16px 28px;
+  position: relative;
+}
+header { text-align: center; margin-bottom: 10px; }
+h1 {
+  margin: 0;
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  line-height: 1;
+  color: #f4f6fa;
+}
+h1 span { color: #e8a33d; }
+.tagline { margin: 6px 0 0; color: #aab3c5; font-size: 17px; font-style: italic; }
+.best { margin: 4px 0 0; color: #e8a33d; font-size: 14px; font-weight: 700; min-height: 18px; }
+
+/* The shift meter: the twist, always visible above the board. */
+#shiftbar {
+  background: #1f2534;
+  border: 2px solid #e8a33d;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+.shift-label { font-size: 26px; font-weight: 900; letter-spacing: 2px; color: #e8a33d; }
+.shift-pips { margin: 6px 0 8px; }
+.pip {
+  display: inline-block;
+  width: 26px; height: 8px;
+  margin: 0 3px;
+  border-radius: 4px;
+  background: #39415a;
+}
+.pip.on { background: #e8a33d; }
+.shift-strip { display: flex; justify-content: center; gap: 0; flex-wrap: wrap; }
+.shift-cell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  width: 21px;
+  line-height: 1.15;
+}
+.shift-cell b { font-size: 13px; color: #aab3c5; font-weight: 600; }
+.shift-cell i { font-size: 13px; color: #e8a33d; font-style: normal; font-weight: 800; }
+.shift-note { margin-top: 6px; font-size: 14px; color: #c6cddc; }
+
+/* The board. */
+#board { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.row { display: flex; gap: 6px; align-items: center; }
+.tile {
+  width: 52px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: 800;
+  border: 2px solid #4a5266;
+  border-radius: 8px;
+  background: #1f2534;
+  color: #f4f6fa;
+}
+.tile.draft { border-color: #e8a33d; }
+.tile.correct { background: #3f9e63; border-color: #3f9e63; }
+.tile.present { background: #d9a441; border-color: #d9a441; color: #241d08; }
+.tile.absent { background: #39415a; border-color: #39415a; color: #c6cddc; }
+.row-tag { font-size: 12px; color: #8b94a8; margin-left: 6px; min-width: 52px; }
+
+#message {
+  min-height: 44px;
+  margin: 12px 0;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #dbe1ec;
+}
+
+/* The keyboard. */
+#keyboard { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.key-row { display: flex; gap: 5px; }
+.key {
+  min-width: 42px; height: 52px;
+  padding: 0 8px;
+  border: none; border-radius: 7px;
+  background: #39415a; color: #f4f6fa;
+  font-size: 17px; font-weight: 700;
+  cursor: pointer;
+}
+.key.wide { min-width: 64px; font-size: 14px; }
+.key.correct { background: #3f9e63; }
+.key.present { background: #d9a441; color: #241d08; }
+.key.absent { background: #232839; color: #7c869c; }
+
+/* Overlays: the title panel and the end panel. They start below the header,
+   so the game's name stays visible above the panel in every screenshot. */
+#overlay {
+  position: absolute;
+  top: 122px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(14, 17, 26, 0.92);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 18px 12px;
+  z-index: 10;
+}
+#overlay[hidden] { display: none; }
+.panel {
+  background: #1f2534;
+  border: 2px solid #e8a33d;
+  border-radius: 14px;
+  max-width: 560px;
+  padding: 22px 26px;
+  text-align: left;
+}
+.panel h2 { margin: 0 0 8px; font-size: 30px; letter-spacing: 2px; color: #e8a33d; }
+.panel .lede { font-size: 18px; margin: 0 0 12px; color: #eef1f6; }
+.rules { margin: 0 0 12px; padding-left: 22px; font-size: 16px; line-height: 1.5; }
+.rules li { margin-bottom: 8px; }
+.controls { font-size: 15px; color: #c6cddc; margin: 0 0 14px; }
+.best-line { font-size: 15px; color: #e8a33d; font-weight: 700; margin: 0 0 14px; }
+.score-line { font-size: 19px; font-weight: 800; margin: 0 0 16px; }
+.big-button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: none; border-radius: 10px;
+  background: #e8a33d; color: #241d08;
+  font-size: 19px; font-weight: 900; letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
